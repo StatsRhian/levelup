@@ -12,10 +12,12 @@
 #' activity
 #' @param path Path to CPD records
 #' @param overwrite Should the YAML be overwritten if it exists - default FALSE
+#' @param tags Optional character vector of tags, stored as comma-separated text
+#' so each activity imports as one row.
 #' @export
 new_cpd <- function(title = "", type = "other", date = today(),
                    learning_hours = 0, path = "cpd-records",
-                   overwrite = FALSE) {
+                   overwrite = FALSE, tags = character()) {
 
    types <- tibble(
     short = c("work", "professional", "formal", "self", "other"),
@@ -36,7 +38,7 @@ new_cpd <- function(title = "", type = "other", date = today(),
            end_date = as.character(start_date),
            activity_url = '',
            learning_hours = as.character(learning_hours),
-           tags = '',
+           tags = paste(tags, collapse = ", "),
            activity_description = as.yaml("Review needed"),
            benefit_to_practice =  as.yaml("Review needed"),
            benefit_to_users =  as.yaml("Review needed")

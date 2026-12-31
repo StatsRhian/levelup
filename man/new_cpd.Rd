@@ -10,7 +10,8 @@ new_cpd(
   date = today(),
   learning_hours = 0,
   path = "cpd-records",
-  overwrite = FALSE
+  overwrite = FALSE,
+  tags = character()
 )
 }
 \arguments{
@@ -27,6 +28,9 @@ activity}
 \item{path}{Path to CPD records}
 
 \item{overwrite}{Should the YAML be overwritten if it exists - default FALSE}
+
+\item{tags}{Optional character vector of tags, stored as comma-separated text
+so each activity imports as one row.}
 }
 \description{
 import_cpd
